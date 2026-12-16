@@ -3245,7 +3245,7 @@ __metadata:
     react-test-renderer: "npm:19.2.3"
     typescript: "npm:^5.7.3"
     warn-once: "npm:^0.1.1"
-    yandex-mobile-ads: "npm:^8.7.0"
+    yandex-mobile-ads: "npm:^8.8.0"
   languageName: unknown
   linkType: soft
 
@@ -10417,13 +10417,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yandex-mobile-ads@npm:^8.7.0":
-  version: 8.7.0
-  resolution: "yandex-mobile-ads@npm:8.7.0"
+"yandex-mobile-ads@npm:^8.8.0":
+  version: 8.8.0
+  resolution: "yandex-mobile-ads@npm:8.8.0"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10c0/e7d5b1bb8e322521c3a24f333e099b915911eae36476d74b950c241be2dc3c63f32f08eb4d84468f4eef61dd7000e7b73edcc9a6953815aaf37c87098113339d
+  checksum: 10c0/a2e61d249db37ce2b77f286a8c6778bdda8b91107c76e7e0d7bb793715cdcd90254eccbf14605c74a58758c466b59cab8618d79b35518c32906bba022106fcc5
   languageName: node
   linkType: hard
 
