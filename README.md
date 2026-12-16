@@ -17,6 +17,29 @@ Install yarn https://yarnpkg.com/getting-started/install
 yarn
 ```
 
+### Testing an unreleased plugin from Arcadia
+
+Before the plugin is published to npm, the sample's native mediation dependencies
+may already target the upcoming SDK version while `yarn.lock` still selects the
+last published plugin. In that case, install a package built from the same
+checkout before running either platform. Run these commands from the plugin root
+(`sdk/react-native`), one directory above this sample:
+
+```sh
+yarn install
+yarn prepare
+package_dir=$(mktemp -d)
+yarn pack --out "$package_dir/yandex-mobile-ads.tgz"
+cd YandexMobileAdsSample
+yarn install
+yarn add "yandex-mobile-ads@file:$package_dir/yandex-mobile-ads.tgz"
+```
+
+Then use the launch commands below. Keep the temporary package available while
+working with this local installation. Do not commit the temporary `file:`
+dependency or its lockfile changes. The release workflow updates the sample's
+npm dependency and lockfile after publishing the plugin.
+
 ### Launch Android sample:
 ```sh
 yarn android
@@ -24,7 +47,7 @@ yarn android
 
 ### Launch iOS sample:
 
-Use Node 24.4.1 and Xcode 26.2. `yarn ios` prepares SwiftPM dependencies before launching the app.
+Use Node 24.4.1 and Xcode 27.2. `yarn ios` prepares SwiftPM dependencies before launching the app.
 To open the project in Xcode, run `yarn setup:ios` first and open `ios/YandexMobileAdsSample.xcodeproj`.
 The empty Podfile is only a project-discovery marker for React Native CLI; do not run `pod install`.
 
@@ -499,7 +522,7 @@ In ```android/app/build.gradle```:
 ```groovy
 dependencies {
     // ...
-    implementation 'com.yandex.android:mobileads-mediation:8.7.0.0'
+    implementation 'com.yandex.android:mobileads-mediation:8.8.1.0'
 }
 ```
 
@@ -508,24 +531,24 @@ Or you can choose adapters manually and include only their dependencies:
 ```groovy
 dependencies {
     // ...
-    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.0'
-    implementation 'com.yandex.ads.mediation:mobileads-appnext:2.7.6.473.27'
+    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.2'
+    implementation 'com.yandex.ads.mediation:mobileads-appnext:2.7.6.473.29'
     // for Interstitial and Rewarded ads
     implementation 'com.appnext.sdk:ads:2.7.6.473'
     // For Banners ads
     implementation 'com.appnext.sdk:banners:2.7.6.473'
-    implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-chartboost:9.14.1.0'
-    implementation 'com.yandex.ads.mediation:mobileads-google-nextgen:1.6.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-inmobi:11.4.1.2'
-    implementation 'com.yandex.ads.mediation:mobileads-ironsource:9.7.0.0'
-    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.1.81.2'
-    implementation 'com.yandex.ads.mediation:mobileads-pangle:8.3.0.4.0'
-    implementation 'com.yandex.ads.mediation:mobileads-startapp:5.3.1.4'
-    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.2'
-    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.0'
-    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.20.0.2'
-    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.3'
+    implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.2'
+    implementation 'com.yandex.ads.mediation:mobileads-chartboost:9.14.1.2'
+    implementation 'com.yandex.ads.mediation:mobileads-google-nextgen:1.6.0.2'
+    implementation 'com.yandex.ads.mediation:mobileads-inmobi:11.4.1.4'
+    implementation 'com.yandex.ads.mediation:mobileads-ironsource:9.7.0.2'
+    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.1.81.4'
+    implementation 'com.yandex.ads.mediation:mobileads-pangle:8.3.0.4.2'
+    implementation 'com.yandex.ads.mediation:mobileads-startapp:5.3.1.6'
+    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.4'
+    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.2'
+    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.20.0.4'
+    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.5'
 }
 ```
 
@@ -1514,16 +1537,21 @@ In ```ios/Info.plist```:
 
 ## Ad audio settings
 
-Use `MobileAds.adVolumeController` to set the initial audio of ads on Android and iOS.
+Use `MobileAds.adVolumeController` to read and set ad audio settings on Android and iOS.
 
 ```ts
 import { MobileAds } from 'yandex-mobile-ads';
 
 const audio = MobileAds.adVolumeController;
+const muted = await audio.isMuted();
+const volume = await audio.getVolume();
 await audio.setVolume(0.5);
 await audio.setMuted(true);
 await audio.setMuted(false); // Restores the saved volume of 0.5.
 ```
+
+The getters read the current SDK settings for ad audio. Their defaults are `false`
+and `1`. The saved volume remains available while ads are muted.
 
 Await the setters before loading ads. Ads use their creative settings until the first
 setter call. Mute preserves the saved volume, and changing volume preserves mute.

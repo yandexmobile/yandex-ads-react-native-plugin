@@ -1,5 +1,12 @@
 # Change Log
 
+## Version 8.8.0
+
+#### Updated
+
+* Supported Android Yandex Mobile Ads version 8.8.1
+* Supported iOS Yandex Mobile Ads version 8.8.1
+
 ## Version 8.7.0
 
 #### Updated
